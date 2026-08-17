@@ -200,6 +200,30 @@
   }
   .ad-link{ display:block; }
   .ad-link img{ display:block; width:100%; height:auto; }
+
+  /* ---------- WALICA BUTTONS ---------- */
+  .walica-btn{
+    display:inline-flex; align-items:center; gap:6px; margin-top:12px;
+    font-size:12.5px; font-weight:700; color:#fff;
+    background:var(--teal); padding:8px 14px; border-radius:99px;
+    text-decoration:none;
+  }
+  .walica-btn:hover{ background:var(--navy-deep); }
+
+  .walica-fab{
+    position:fixed; right:18px; bottom:18px; z-index:40;
+    display:flex; align-items:center; gap:7px;
+    background:var(--navy-deep); color:#fff; text-decoration:none;
+    padding:12px 18px 12px 14px; border-radius:99px;
+    box-shadow:0 10px 24px -10px rgba(43,50,47,0.5);
+    font-size:13px; font-weight:700;
+  }
+  .walica-fab-ico{ font-size:16px; }
+  .walica-fab:hover{ background:var(--teal); }
+  @media (max-width:480px){
+    .walica-fab-text{ display:none; }
+    .walica-fab{ padding:12px; }
+  }
 </style>
 </head>
 <body>
@@ -393,6 +417,7 @@
       <div class="card">
         <h3><span class="ico">💴</span>精算メモ</h3>
         <p>宿泊費・食事代の割り勘方法（現地精算 or 後日送金）をチェックイン前に決めておくと、当日の会計がスムーズです。</p>
+        <a class="walica-btn" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener">Walicaで精算を確認 ↗</a>
       </div>
 
       <div class="card">
@@ -404,6 +429,11 @@
 
   <footer>Atami Trip · 2026.09.20 – 09.21</footer>
 </div>
+
+<a class="walica-fab" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener" aria-label="Walicaで精算を確認">
+  <span class="walica-fab-ico">💴</span>
+  <span class="walica-fab-text">精算</span>
+</a>
 
 <script>
   const events = Array.from(document.querySelectorAll('.event')).map(el => ({
