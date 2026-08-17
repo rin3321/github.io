@@ -9,24 +9,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#1B2A4A;
-    --navy-deep:#101c33;
-    --paper:#F6F1E7;
-    --paper-soft:#EFE8D8;
-    --gold:#C79A45;
-    --coral:#E1613F;
-    --teal:#2E6B6B;
-    --line: rgba(27,42,74,0.14);
-    --ink: #1B2A4A;
-    --ink-soft: rgba(27,42,74,0.62);
+    --navy:#3A4340;
+    --navy-deep:#2B322F;
+    --paper:#F2EFE8;
+    --paper-soft:#E8E3D8;
+    --gold:#9C8759;
+    --coral:#B08066;
+    --teal:#6F8073;
+    --line: rgba(58,67,64,0.13);
+    --ink: #3A3733;
+    --ink-soft: rgba(58,55,51,0.58);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
-    background:
-      radial-gradient(1200px 500px at 50% -10%, rgba(199,154,69,0.14), transparent 60%),
-      var(--paper);
+    background: var(--paper);
     color:var(--ink);
     font-family:'Noto Sans JP', sans-serif;
     -webkit-font-smoothing:antialiased;
@@ -38,27 +36,17 @@
   /* ---------- HERO ---------- */
   .hero{
     position:relative;
-    padding:56px 20px 34px;
-    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 62%, var(--coral) 100%);
-    color:#F6EFE0;
-    overflow:hidden;
-  }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background-image: radial-gradient(2px 2px at 20% 20%, rgba(255,255,255,0.5) 0, transparent 60%),
-                       radial-gradient(1.5px 1.5px at 70% 12%, rgba(255,255,255,0.4) 0, transparent 60%),
-                       radial-gradient(1.5px 1.5px at 40% 30%, rgba(255,255,255,0.35) 0, transparent 60%),
-                       radial-gradient(1px 1px at 85% 8%, rgba(255,255,255,0.3) 0, transparent 60%);
-    opacity:0.8;
+    padding:52px 20px 30px;
+    background: var(--navy-deep);
+    color:#EDE8DC;
   }
   .hero-inner{ position:relative; max-width:760px; margin:0 auto; text-align:center; }
   .eyebrow{
     letter-spacing:.28em; font-size:11px; color:var(--gold); text-transform:uppercase;
     font-weight:600; margin-bottom:14px;
   }
-  .hero h1{ font-size:clamp(28px,6vw,42px); font-weight:800; margin:0 0 8px; line-height:1.35; }
-  .hero .sub{ font-size:14px; color:rgba(246,239,224,0.75); margin-bottom:26px; }
+  .hero h1{ font-size:clamp(26px,5.5vw,38px); font-weight:700; margin:0 0 8px; line-height:1.4; }
+  .hero .sub{ font-size:13.5px; color:rgba(237,232,220,0.68); margin-bottom:24px; }
 
   /* horizon wave signature */
   .horizon{ width:100%; height:46px; display:block; margin-top:8px; }
@@ -74,28 +62,28 @@
     background: var(--navy);
     border-radius:18px;
     padding:18px 20px;
-    color:#F6EFE0;
-    box-shadow: 0 14px 30px -12px rgba(16,28,51,0.55);
+    color:#EDE8DC;
+    box-shadow: 0 10px 24px -14px rgba(43,50,47,0.4);
     display:flex; align-items:center; gap:16px;
-    border:1px solid rgba(199,154,69,0.35);
+    border:1px solid rgba(156,135,89,0.28);
   }
   .now-clock{
     font-family:'JetBrains Mono', monospace;
-    font-size:22px; font-weight:600; letter-spacing:.02em;
+    font-size:21px; font-weight:500; letter-spacing:.02em;
     color:var(--gold);
     min-width:96px;
   }
-  .now-divider{ width:1px; align-self:stretch; background:rgba(246,239,224,0.18); }
+  .now-divider{ width:1px; align-self:stretch; background:rgba(237,232,220,0.15); }
   .now-body{ flex:1; min-width:0; }
-  .now-label{ font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:3px; font-weight:700;}
-  .now-title{ font-family:'Shippori Mincho', serif; font-size:17px; font-weight:700; line-height:1.4; }
-  .now-place{ font-size:12.5px; color:rgba(246,239,224,0.75); margin-top:2px; }
+  .now-label{ font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:3px; font-weight:600;}
+  .now-title{ font-family:'Shippori Mincho', serif; font-size:16.5px; font-weight:700; line-height:1.4; }
+  .now-place{ font-size:12.5px; color:rgba(237,232,220,0.68); margin-top:2px; }
   .now-status{
     font-size:10.5px; padding:4px 10px; border-radius:99px; white-space:nowrap;
-    background:rgba(225,97,63,0.22); color:#F1A78F; font-weight:700; letter-spacing:.05em;
+    background:rgba(176,128,102,0.2); color:#D9BBA9; font-weight:600; letter-spacing:.05em;
   }
-  .now-status.done{ background:rgba(255,255,255,0.08); color:rgba(246,239,224,0.5); }
-  .now-status.live{ background:rgba(199,154,69,0.25); color:var(--gold); }
+  .now-status.done{ background:rgba(255,255,255,0.07); color:rgba(237,232,220,0.45); }
+  .now-status.live{ background:rgba(156,135,89,0.22); color:var(--gold); }
 
   /* ---------- DAY SECTIONS ---------- */
   .wrap{ max-width:720px; margin:0 auto; padding:34px 18px 0; }
@@ -104,17 +92,17 @@
     display:flex; align-items:baseline; gap:12px; margin:44px 0 22px;
   }
   .day-head .num{
-    font-family:'Shippori Mincho', serif; font-size:38px; font-weight:800; color:var(--coral); line-height:1;
+    font-family:'Shippori Mincho', serif; font-size:34px; font-weight:700; color:var(--gold); line-height:1; opacity:0.85;
   }
   .day-head .meta{ display:flex; flex-direction:column; }
-  .day-head .date{ font-size:19px; font-weight:700; }
+  .day-head .date{ font-size:18px; font-weight:700; }
   .day-head .caption{ font-size:12px; color:var(--ink-soft); }
 
   .timeline{ position:relative; padding-left:26px; }
   .timeline::before{
-    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
-    background: linear-gradient(180deg, var(--gold), var(--coral));
-    opacity:0.35; border-radius:2px;
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1.5px;
+    background: var(--gold);
+    opacity:0.22; border-radius:2px;
   }
 
   .event{
@@ -123,35 +111,35 @@
   .event:last-child{ padding-bottom:4px; }
   .event::before{
     content:""; position:absolute; left:-26px; top:3px;
-    width:13px; height:13px; border-radius:50%;
-    background:var(--paper); border:3px solid var(--gold);
+    width:12px; height:12px; border-radius:50%;
+    background:var(--paper); border:2.5px solid var(--gold);
   }
-  .event.done::before{ border-color: rgba(27,42,74,0.25); }
+  .event.done::before{ border-color: rgba(58,55,51,0.22); }
   .event.live::before{
     border-color: var(--coral); background:var(--coral);
-    box-shadow:0 0 0 5px rgba(225,97,63,0.18);
+    box-shadow:0 0 0 4px rgba(176,128,102,0.14);
   }
 
   .event-time{
-    font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:700;
-    color:var(--coral); letter-spacing:.03em; margin-bottom:4px;
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:600;
+    color:var(--ink-soft); letter-spacing:.03em; margin-bottom:4px;
   }
-  .event.done .event-time{ color: var(--ink-soft); }
+  .event.done .event-time{ color: rgba(58,55,51,0.4); }
   .event-card{
     background:#fff; border:1px solid var(--line); border-radius:14px;
-    padding:14px 16px; box-shadow: 0 1px 0 rgba(27,42,74,0.03);
+    padding:14px 16px;
   }
   .event.done .event-card{ opacity:0.55; }
-  .event-title{ font-family:'Shippori Mincho', serif; font-weight:700; font-size:16.5px; margin:0 0 4px; }
+  .event-title{ font-family:'Shippori Mincho', serif; font-weight:700; font-size:16px; margin:0 0 4px; }
   .event-desc{ font-size:13px; color:var(--ink-soft); line-height:1.6; margin:0; }
   .event-tag{
     display:inline-block; font-size:10.5px; margin-top:8px; margin-right:6px;
-    padding:3px 9px; border-radius:99px; background:var(--paper-soft); color:var(--teal); font-weight:700;
+    padding:3px 9px; border-radius:99px; background:var(--paper-soft); color:var(--teal); font-weight:600;
   }
   .event-link{
     display:inline-flex; align-items:center; gap:4px; margin-top:10px;
-    font-size:12.5px; color:var(--navy); text-decoration:none; font-weight:700;
-    border-bottom:1px solid var(--gold); padding-bottom:1px;
+    font-size:12.5px; color:var(--navy); text-decoration:none; font-weight:600;
+    border-bottom:1px solid var(--line); padding-bottom:1px;
   }
   .event-link:hover{ color:var(--coral); border-color:var(--coral); }
 
@@ -190,7 +178,7 @@
     <div class="sub">2026年9月20日（日）〜21日（月・祝）</div>
   </div>
   <svg class="horizon" viewBox="0 0 800 46" preserveAspectRatio="none">
-    <path d="M0,30 C120,10 220,45 340,26 C460,8 560,40 680,20 C740,10 780,24 800,18 L800,46 L0,46 Z" fill="#F6F1E7"/>
+    <path d="M0,34 C160,24 260,40 400,32 C540,24 640,38 800,28 L800,46 L0,46 Z" fill="#F2EFE8"/>
   </svg>
 </div>
 
