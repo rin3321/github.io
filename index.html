@@ -167,9 +167,53 @@
 
   .checkbox-item{ display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; }
   .checkbox-item input{ margin-top:3px; accent-color:var(--coral); }
+
+  /* ---------- AD POPUP ---------- */
+  .ad-overlay{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(43,50,47,0.72);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .ad-overlay.hidden{ display:none; }
+  .ad-box{
+    position:relative;
+    max-width:360px; width:100%;
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.45);
+  }
+  .ad-close{
+    position:absolute; top:8px; right:8px; z-index:2;
+    width:30px; height:30px; border-radius:50%;
+    background:rgba(43,50,47,0.55); color:#fff;
+    border:none; cursor:pointer;
+    font-size:16px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ad-label{
+    position:absolute; top:8px; left:8px; z-index:2;
+    font-size:9px; letter-spacing:.08em; text-transform:uppercase;
+    background:rgba(43,50,47,0.55); color:#fff;
+    padding:3px 7px; border-radius:5px; font-weight:600;
+  }
+  .ad-link{ display:block; }
+  .ad-link img{ display:block; width:100%; height:auto; }
 </style>
 </head>
 <body>
+
+<!-- ==== 広告ポップアップ（画像・遷移先URLはダミー。差し替えて使用） ==== -->
+<div class="ad-overlay" id="adOverlay">
+  <div class="ad-box">
+    <span class="ad-label">AD</span>
+    <button class="ad-close" id="adClose" aria-label="閉じる">×</button>
+    <a class="ad-link" id="adLink" href="https://example.com" target="_blank" rel="noopener">
+      <img id="adImage" src="https://picsum.photos/seed/atami-ad/600/750" alt="広告">
+    </a>
+  </div>
+</div>
 
 <div class="hero">
   <div class="hero-inner">
@@ -426,6 +470,11 @@
 
   update();
   setInterval(update, 15000);
+
+  // 広告ポップアップ：閉じるボタンで非表示（ページを開くたびに再表示される＝保存しない）
+  document.getElementById('adClose').addEventListener('click', () => {
+    document.getElementById('adOverlay').classList.add('hidden');
+  });
 </script>
 
 </body>
