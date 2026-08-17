@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>熱海しおり｜9月20日-21日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-deep:#101c33;
+    --paper:#F6F1E7;
+    --paper-soft:#EFE8D8;
+    --gold:#C79A45;
+    --coral:#E1613F;
+    --teal:#2E6B6B;
+    --line: rgba(27,42,74,0.14);
+    --ink: #1B2A4A;
+    --ink-soft: rgba(27,42,74,0.62);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, rgba(199,154,69,0.14), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans JP', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3,.serif{font-family:'Shippori Mincho', serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:56px 20px 34px;
+    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 62%, var(--coral) 100%);
+    color:#F6EFE0;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(2px 2px at 20% 20%, rgba(255,255,255,0.5) 0, transparent 60%),
+                       radial-gradient(1.5px 1.5px at 70% 12%, rgba(255,255,255,0.4) 0, transparent 60%),
+                       radial-gradient(1.5px 1.5px at 40% 30%, rgba(255,255,255,0.35) 0, transparent 60%),
+                       radial-gradient(1px 1px at 85% 8%, rgba(255,255,255,0.3) 0, transparent 60%);
+    opacity:0.8;
+  }
+  .hero-inner{ position:relative; max-width:760px; margin:0 auto; text-align:center; }
+  .eyebrow{
+    letter-spacing:.28em; font-size:11px; color:var(--gold); text-transform:uppercase;
+    font-weight:600; margin-bottom:14px;
+  }
+  .hero h1{ font-size:clamp(28px,6vw,42px); font-weight:800; margin:0 0 8px; line-height:1.35; }
+  .hero .sub{ font-size:14px; color:rgba(246,239,224,0.75); margin-bottom:26px; }
+
+  /* horizon wave signature */
+  .horizon{ width:100%; height:46px; display:block; margin-top:8px; }
+
+  /* ---------- NOW CARD (sticky) ---------- */
+  .now-wrap{
+    position:sticky; top:0; z-index:30;
+    padding:14px 16px 0;
+    background: linear-gradient(180deg, var(--paper) 60%, transparent);
+  }
+  .now-card{
+    max-width:720px; margin:0 auto;
+    background: var(--navy);
+    border-radius:18px;
+    padding:18px 20px;
+    color:#F6EFE0;
+    box-shadow: 0 14px 30px -12px rgba(16,28,51,0.55);
+    display:flex; align-items:center; gap:16px;
+    border:1px solid rgba(199,154,69,0.35);
+  }
+  .now-clock{
+    font-family:'JetBrains Mono', monospace;
+    font-size:22px; font-weight:600; letter-spacing:.02em;
+    color:var(--gold);
+    min-width:96px;
+  }
+  .now-divider{ width:1px; align-self:stretch; background:rgba(246,239,224,0.18); }
+  .now-body{ flex:1; min-width:0; }
+  .now-label{ font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:3px; font-weight:700;}
+  .now-title{ font-family:'Shippori Mincho', serif; font-size:17px; font-weight:700; line-height:1.4; }
+  .now-place{ font-size:12.5px; color:rgba(246,239,224,0.75); margin-top:2px; }
+  .now-status{
+    font-size:10.5px; padding:4px 10px; border-radius:99px; white-space:nowrap;
+    background:rgba(225,97,63,0.22); color:#F1A78F; font-weight:700; letter-spacing:.05em;
+  }
+  .now-status.done{ background:rgba(255,255,255,0.08); color:rgba(246,239,224,0.5); }
+  .now-status.live{ background:rgba(199,154,69,0.25); color:var(--gold); }
+
+  /* ---------- DAY SECTIONS ---------- */
+  .wrap{ max-width:720px; margin:0 auto; padding:34px 18px 0; }
+
+  .day-head{
+    display:flex; align-items:baseline; gap:12px; margin:44px 0 22px;
+  }
+  .day-head .num{
+    font-family:'Shippori Mincho', serif; font-size:38px; font-weight:800; color:var(--coral); line-height:1;
+  }
+  .day-head .meta{ display:flex; flex-direction:column; }
+  .day-head .date{ font-size:19px; font-weight:700; }
+  .day-head .caption{ font-size:12px; color:var(--ink-soft); }
+
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background: linear-gradient(180deg, var(--gold), var(--coral));
+    opacity:0.35; border-radius:2px;
+  }
+
+  .event{
+    position:relative; padding:0 0 30px 20px;
+  }
+  .event:last-child{ padding-bottom:4px; }
+  .event::before{
+    content:""; position:absolute; left:-26px; top:3px;
+    width:13px; height:13px; border-radius:50%;
+    background:var(--paper); border:3px solid var(--gold);
+  }
+  .event.done::before{ border-color: rgba(27,42,74,0.25); }
+  .event.live::before{
+    border-color: var(--coral); background:var(--coral);
+    box-shadow:0 0 0 5px rgba(225,97,63,0.18);
+  }
+
+  .event-time{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:700;
+    color:var(--coral); letter-spacing:.03em; margin-bottom:4px;
+  }
+  .event.done .event-time{ color: var(--ink-soft); }
+  .event-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; box-shadow: 0 1px 0 rgba(27,42,74,0.03);
+  }
+  .event.done .event-card{ opacity:0.55; }
+  .event-title{ font-family:'Shippori Mincho', serif; font-weight:700; font-size:16.5px; margin:0 0 4px; }
+  .event-desc{ font-size:13px; color:var(--ink-soft); line-height:1.6; margin:0; }
+  .event-tag{
+    display:inline-block; font-size:10.5px; margin-top:8px; margin-right:6px;
+    padding:3px 9px; border-radius:99px; background:var(--paper-soft); color:var(--teal); font-weight:700;
+  }
+  .event-link{
+    display:inline-flex; align-items:center; gap:4px; margin-top:10px;
+    font-size:12.5px; color:var(--navy); text-decoration:none; font-weight:700;
+    border-bottom:1px solid var(--gold); padding-bottom:1px;
+  }
+  .event-link:hover{ color:var(--coral); border-color:var(--coral); }
+
+  /* ---------- EXTRAS ---------- */
+  .extras{ margin-top:56px; }
+  .extras h2{ font-size:22px; font-weight:700; margin-bottom:6px; }
+  .extras .lead{ font-size:13px; color:var(--ink-soft); margin-bottom:22px; }
+
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:560px){ .grid{ grid-template-columns:1fr; } }
+
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  }
+  .card h3{ font-size:14.5px; margin:0 0 8px; display:flex; align-items:center; gap:8px; font-weight:700; }
+  .card h3 .ico{ font-size:16px; }
+  .card ul{ margin:0; padding-left:18px; font-size:12.8px; color:var(--ink-soft); line-height:1.85; }
+  .card p{ margin:0; font-size:12.8px; color:var(--ink-soft); line-height:1.85; }
+  .card a{ color:var(--navy); font-weight:700; }
+
+  footer{
+    text-align:center; margin-top:60px; padding:24px 0 8px;
+    font-size:11.5px; color:var(--ink-soft);
+  }
+
+  .checkbox-item{ display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; }
+  .checkbox-item input{ margin-top:3px; accent-color:var(--coral); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Atami Onsen Trip</div>
+    <h1>熱海一泊二日<br>しおり</h1>
+    <div class="sub">2026年9月20日（日）〜21日（月・祝）</div>
+  </div>
+  <svg class="horizon" viewBox="0 0 800 46" preserveAspectRatio="none">
+    <path d="M0,30 C120,10 220,45 340,26 C460,8 560,40 680,20 C740,10 780,24 800,18 L800,46 L0,46 Z" fill="#F6F1E7"/>
+  </svg>
+</div>
+
+<div class="now-wrap">
+  <div class="now-card" id="nowCard">
+    <div class="now-clock mono" id="clock">--:--</div>
+    <div class="now-divider"></div>
+    <div class="now-body">
+      <div class="now-label" id="nowLabel">読み込み中</div>
+      <div class="now-title" id="nowTitle">—</div>
+      <div class="now-place" id="nowPlace">—</div>
+    </div>
+    <div class="now-status" id="nowStatus">-</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- DAY 1 -->
+  <div class="day-head">
+    <div class="num">01</div>
+    <div class="meta">
+      <div class="date">9月20日（日）</div>
+      <div class="caption">集合〜チェックイン</div>
+    </div>
+  </div>
+
+  <div class="timeline" id="day1">
+    <div class="event" data-start="2026-09-20T11:00" data-end="2026-09-20T12:00">
+      <div class="event-time">11:00</div>
+      <div class="event-card">
+        <p class="event-title">熱海駅 集合</p>
+        <p class="event-desc">JR熱海駅の改札・自由通路あたりで集合。少し早めに着いたら駅前の足湯（家康の湯）で待っても◎。</p>
+        <span class="event-tag">集合</span>
+      </div>
+    </div>
+
+    <div class="event" data-start="2026-09-20T12:00" data-end="2026-09-20T13:30">
+      <div class="event-time">12:00</div>
+      <div class="event-card">
+        <p class="event-title">昼食：おさかな丼屋</p>
+        <p class="event-desc">熱海駅前で海鮮丼。土日の昼はやや混みやすいので、待ち時間があれば周辺を軽く散策。</p>
+        <span class="event-tag">食事</span>
+        <span class="event-tag">駅前</span>
+        <br>
+        <a class="event-link" href="https://tabelog.com/shizuoka/A2205/A220502/22036690/" target="_blank" rel="noopener">食べログで見る ↗</a>
+      </div>
+    </div>
+
+    <div class="event" data-start="2026-09-20T13:30" data-end="2026-09-20T16:00">
+      <div class="event-time">13:30</div>
+      <div class="event-card">
+        <p class="event-title">熱海銀座・平和通り商店街 散策</p>
+        <p class="event-desc">干物・お土産店、カフェ、レトロな喫茶店が並ぶメイン商店街。食べ歩きや土産の下見はここで。</p>
+        <span class="event-tag">散策</span>
+        <span class="event-tag">自由時間</span>
+      </div>
+    </div>
+
+    <div class="event" data-start="2026-09-20T16:00" data-end="2026-09-21T11:00">
+      <div class="event-time">16:00</div>
+      <div class="event-card">
+        <p class="event-title">チェックイン：スイートヴィラ　パノーラ熱海桜沢</p>
+        <p class="event-desc">商店街からタクシーで約10分。到着後は温泉・部屋でゆっくり。夕食の集合時間があれば別途共有。</p>
+        <span class="event-tag">宿泊</span>
+        <span class="event-tag">タクシー10分</span>
+        <br>
+        <a class="event-link" href="https://www.resolstay.jp/details/panoraatamisakurazawa/" target="_blank" rel="noopener">宿泊施設を見る ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-head">
+    <div class="num">02</div>
+    <div class="meta">
+      <div class="date">9月21日（月・祝）</div>
+      <div class="caption">チェックアウト〜解散</div>
+    </div>
+  </div>
+
+  <div class="timeline" id="day2">
+    <div class="event" data-start="2026-09-21T11:00" data-end="2026-09-21T12:00">
+      <div class="event-time">11:00</div>
+      <div class="event-card">
+        <p class="event-title">チェックアウト</p>
+        <p class="event-desc">忘れ物チェックを忘れずに。荷物が多い場合はホテルで一時預かりが可能か確認しておくと動きやすい。</p>
+        <span class="event-tag">宿泊</span>
+      </div>
+    </div>
+
+    <div class="event" data-start="2026-09-21T12:00" data-end="2026-09-21T13:30">
+      <div class="event-time">12:00</div>
+      <div class="event-card">
+        <p class="event-title">昼食（未定）</p>
+        <p class="event-desc">熱海駅・銀座商店街周辺で決定予定。移動範囲を考えて、プリンカフェへのタクシー乗り場に近いお店だとスムーズ。</p>
+        <span class="event-tag">食事</span>
+        <span class="event-tag">要決定</span>
+      </div>
+    </div>
+
+    <div class="event" data-start="2026-09-21T13:30" data-end="2026-09-21T14:00">
+      <div class="event-time">13:30</div>
+      <div class="event-card">
+        <p class="event-title">熱海プリンカフェ 2nd</p>
+        <p class="event-desc">昼食場所からタクシーで約8分。人気店のためタイミングによっては少し並ぶ可能性あり。</p>
+        <span class="event-tag">カフェ</span>
+        <span class="event-tag">タクシー8分</span>
+        <br>
+        <a class="event-link" href="https://tabelog.com/shizuoka/A2205/A220502/22033441/" target="_blank" rel="noopener">食べログで見る ↗</a>
+      </div>
+    </div>
+
+    <div class="event" data-start="2026-09-21T14:00" data-end="2026-09-21T17:00">
+      <div class="event-time">14:00</div>
+      <div class="event-card">
+        <p class="event-title">お土産・散策（自由行動）</p>
+        <p class="event-desc">商店街や駅ビル「ラスカ熱海」でお土産の最終チェック。解散時間から逆算して余裕を持って動くと安心。</p>
+        <span class="event-tag">自由時間</span>
+      </div>
+    </div>
+
+    <div class="event" data-start="2026-09-21T17:00" data-end="2026-09-21T18:00">
+      <div class="event-time">17:00</div>
+      <div class="event-card">
+        <p class="event-title">解散</p>
+        <p class="event-desc">熱海駅にて解散。新幹線・在来線の時刻を事前に確認しておくとスムーズ。</p>
+        <span class="event-tag">解散</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRAS -->
+  <div class="extras">
+    <h2>追加しておくと便利なもの</h2>
+    <p class="lead">しおりに載せておくと当日困らない項目をまとめました。</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="ico">🌦️</span>天気・服装</h3>
+        <p>9月の熱海は残暑と海風が混在する時期。前日に天気予報を確認し、折りたたみ傘・羽織り物があると安心です。</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico">🚕</span>移動・タクシー</h3>
+        <ul>
+          <li>13:30以降の商店街→宿（約10分）、翌日の昼食→プリンカフェ（約8分）は事前に配車アプリの登録がスムーズ</li>
+          <li>熱海タクシー・伊豆箱根タクシーなど地元系が拾いやすい</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico">♨️</span>温泉・館内</h3>
+        <ul>
+          <li>大浴場・貸切風呂がある場合は利用時間帯を宿に確認</li>
+          <li>タオル・アメニティの有無を事前確認しておくと持ち物が減らせる</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico">🎒</span>持ち物チェック</h3>
+        <div class="checkbox-item"><input type="checkbox" id="c1"><label for="c1">保険証・身分証</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="c2"><label for="c2">現金・交通系IC</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="c3"><label for="c3">モバイルバッテリー</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="c4"><label for="c4">水着（貸切風呂等）</label></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico">💴</span>精算メモ</h3>
+        <p>宿泊費・食事代の割り勘方法（現地精算 or 後日送金）をチェックイン前に決めておくと、当日の会計がスムーズです。</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico">📍</span>アクセス確認</h3>
+        <p>集合は熱海駅改札付近。新幹線利用の場合はこだま／ひかりの停車駅であることを事前に共有しておくと安心です。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>Atami Trip · 2026.09.20 – 09.21</footer>
+</div>
+
+<script>
+  const events = Array.from(document.querySelectorAll('.event')).map(el => ({
+    el,
+    start: new Date(el.dataset.start),
+    end: new Date(el.dataset.end),
+    title: el.querySelector('.event-title').textContent.trim(),
+    desc: el.querySelector('.event-desc').textContent.trim()
+  }));
+
+  function fmtTime(d){
+    return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+  }
+  function fmtDate(d){
+    return (d.getMonth()+1) + '/' + d.getDate();
+  }
+
+  function update(){
+    const now = new Date();
+    document.getElementById('clock').textContent = fmtTime(now);
+
+    // reset classes
+    events.forEach(ev => ev.el.classList.remove('live','done'));
+
+    let live = null, next = null, allDone = true, beforeAll = false;
+
+    for (const ev of events){
+      if (now >= ev.start && now < ev.end){
+        live = ev; ev.el.classList.add('live'); allDone = false;
+      } else if (now < ev.start){
+        allDone = false;
+        if (!next || ev.start < next.start) next = ev;
+      } else {
+        ev.el.classList.add('done');
+      }
+    }
+    if (now < events[0].start) beforeAll = true;
+
+    const label = document.getElementById('nowLabel');
+    const title = document.getElementById('nowTitle');
+    const place = document.getElementById('nowPlace');
+    const status = document.getElementById('nowStatus');
+
+    if (live){
+      label.textContent = '進行中';
+      title.textContent = live.title;
+      place.textContent = live.desc;
+      status.textContent = 'LIVE';
+      status.className = 'now-status live';
+    } else if (next){
+      label.textContent = beforeAll ? 'これから' : '次の予定';
+      title.textContent = next.title;
+      place.textContent = fmtDate(next.start) + ' ' + fmtTime(next.start) + '〜　' + next.desc;
+      status.textContent = 'NEXT';
+      status.className = 'now-status';
+    } else if (allDone){
+      label.textContent = '旅程終了';
+      title.textContent = 'お疲れさまでした';
+      place.textContent = 'また次の旅で。';
+      status.textContent = 'DONE';
+      status.className = 'now-status done';
+    }
+  }
+
+  update();
+  setInterval(update, 15000);
+</script>
+
+</body>
+</html>
