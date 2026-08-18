@@ -66,6 +66,16 @@
     box-shadow: 0 10px 24px -14px rgba(43,50,47,0.4);
     display:flex; align-items:center; gap:16px;
     border:1px solid rgba(156,135,89,0.28);
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .now-card:hover{
+    transform:translateY(-1px);
+    box-shadow: 0 14px 28px -14px rgba(43,50,47,0.5);
+  }
+  .now-card:active{ transform:translateY(0); }
+  .now-hint{
+    font-size:10.5px; color:rgba(237,232,220,0.4); white-space:nowrap; flex-shrink:0;
   }
   .now-clock{
     font-family:'JetBrains Mono', monospace;
@@ -128,6 +138,7 @@
   .event-card{
     background:#fff; border:1px solid var(--line); border-radius:14px;
     padding:14px 16px;
+    scroll-margin-top:110px;
   }
   .event.done .event-card{ opacity:0.55; }
   .event-title{ font-family:'Shippori Mincho', serif; font-weight:700; font-size:16px; margin:0 0 4px; }
@@ -142,6 +153,14 @@
     border-bottom:1px solid var(--line); padding-bottom:1px;
   }
   .event-link:hover{ color:var(--coral); border-color:var(--coral); }
+
+  .event-card.jump-flash{
+    animation: jumpFlash 1.4s ease;
+  }
+  @keyframes jumpFlash{
+    0%{ box-shadow:0 0 0 3px rgba(156,135,89,0.55); }
+    100%{ box-shadow:0 0 0 0 rgba(156,135,89,0); }
+  }
 
   /* ---------- EXTRAS ---------- */
   .extras{ margin-top:56px; }
@@ -260,6 +279,7 @@
       <div class="now-place" id="nowPlace">—</div>
     </div>
     <div class="now-status" id="nowStatus">-</div>
+    <div class="now-hint">↓ タップで移動</div>
   </div>
 </div>
 
@@ -483,23 +503,38 @@
       place.textContent = live.desc;
       status.textContent = 'LIVE';
       status.className = 'now-status live';
+      targetEvent = live;
     } else if (next){
       label.textContent = beforeAll ? 'これから' : '次の予定';
       title.textContent = next.title;
       place.textContent = fmtDate(next.start) + ' ' + fmtTime(next.start) + '〜　' + next.desc;
       status.textContent = 'NEXT';
       status.className = 'now-status';
+      targetEvent = next;
     } else if (allDone){
       label.textContent = '旅程終了';
       title.textContent = 'お疲れさまでした';
       place.textContent = 'また次の旅で。';
       status.textContent = 'DONE';
       status.className = 'now-status done';
+      targetEvent = events[events.length - 1];
     }
   }
 
+  let targetEvent = null;
+
   update();
   setInterval(update, 15000);
+
+  // nowカードをクリック/タップで該当予定までスクロール
+  document.getElementById('nowCard').addEventListener('click', () => {
+    if (!targetEvent) return;
+    const card = targetEvent.el.querySelector('.event-card');
+    targetEvent.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('jump-flash');
+    void card.offsetWidth; // reflow でアニメーションを再トリガー
+    card.classList.add('jump-flash');
+  });
 
   // 広告ポップアップ：閉じるボタンで非表示（ページを開くたびに再表示される＝保存しない）
   document.getElementById('adClose').addEventListener('click', () => {
