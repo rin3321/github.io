@@ -220,6 +220,15 @@
   .ad-link{ display:block; }
   .ad-link img{ display:block; width:100%; height:auto; }
 
+  .ad-optout{
+    position:fixed; top:5px; right:8px; z-index:150;
+    background:none; border:none; cursor:pointer;
+    font-family:'Noto Sans JP', sans-serif;
+    font-size:9px; color:rgba(58,55,51,0.28);
+    padding:2px 4px; letter-spacing:.02em;
+  }
+  .ad-optout:hover{ color:rgba(58,55,51,0.45); }
+
   /* ---------- WALICA BUTTONS ---------- */
   .walica-btn{
     display:inline-flex; align-items:center; gap:6px; margin-top:12px;
@@ -243,9 +252,49 @@
     .walica-fab-text{ display:none; }
     .walica-fab{ padding:12px; }
   }
+
+  /* ---------- SIDE PANEL ---------- */
+  .side-panel{
+    display:flex; flex-direction:column; gap:14px;
+    max-width:720px; margin:44px auto 0; padding:0 18px;
+  }
+  .side-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:15px 17px;
+  }
+  .side-card h3{
+    font-size:13.5px; font-weight:700; margin:0 0 10px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .side-card h3 .ico{ font-size:15px; }
+  .side-p{ font-size:12.3px; color:var(--ink-soft); line-height:1.7; margin:0 0 10px; }
+  .side-link{
+    display:block; font-size:12.5px; color:var(--navy); text-decoration:none;
+    font-weight:600; padding:6px 0; border-bottom:1px dashed var(--line);
+  }
+  .side-link:last-child{ border-bottom:none; }
+  .side-link:hover{ color:var(--coral); }
+
+  .side-count{ font-size:11px; color:var(--ink-soft); margin-bottom:4px; }
+  .side-count-num{
+    font-size:24px; font-weight:600; color:var(--gold); letter-spacing:.02em;
+  }
+  .side-count-sub{ font-size:12px; color:var(--ink-soft); margin-top:4px; }
+
+  @media (min-width:1040px){
+    .side-panel{
+      position:fixed; top:132px; right:22px;
+      width:230px; max-width:230px;
+      margin:0; padding:0;
+      max-height:calc(100vh - 160px); overflow-y:auto;
+    }
+  }
 </style>
 </head>
 <body>
+
+<!-- 表示設定（広告を今後表示しない） -->
+<button class="ad-optout" id="adOptOut" aria-label="表示設定">表示設定</button>
 
 <!-- ==== 広告ポップアップ（画像・遷移先URLはダミー。差し替えて使用） ==== -->
 <div class="ad-overlay" id="adOverlay">
@@ -399,56 +448,48 @@
     </div>
   </div>
 
-  <!-- EXTRAS -->
-  <div class="extras">
-    <h2>追加しておくと便利なもの</h2>
-    <p class="lead">しおりに載せておくと当日困らない項目をまとめました。</p>
-
-    <div class="grid">
-      <div class="card">
-        <h3><span class="ico">🌦️</span>天気・服装</h3>
-        <p>9月の熱海は残暑と海風が混在する時期。前日に天気予報を確認し、折りたたみ傘・羽織り物があると安心です。</p>
-      </div>
-
-      <div class="card">
-        <h3><span class="ico">🚕</span>移動・タクシー</h3>
-        <ul>
-          <li>13:30以降の商店街→宿（約10分）、翌日の昼食→プリンカフェ（約8分）は事前に配車アプリの登録がスムーズ</li>
-          <li>熱海タクシー・伊豆箱根タクシーなど地元系が拾いやすい</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3><span class="ico">♨️</span>温泉・館内</h3>
-        <ul>
-          <li>大浴場・貸切風呂がある場合は利用時間帯を宿に確認</li>
-          <li>タオル・アメニティの有無を事前確認しておくと持ち物が減らせる</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3><span class="ico">🎒</span>持ち物チェック</h3>
-        <div class="checkbox-item"><input type="checkbox" id="c1"><label for="c1">保険証・身分証</label></div>
-        <div class="checkbox-item"><input type="checkbox" id="c2"><label for="c2">現金・交通系IC</label></div>
-        <div class="checkbox-item"><input type="checkbox" id="c3"><label for="c3">モバイルバッテリー</label></div>
-        <div class="checkbox-item"><input type="checkbox" id="c4"><label for="c4">水着（貸切風呂等）</label></div>
-      </div>
-
-      <div class="card">
-        <h3><span class="ico">💴</span>精算メモ</h3>
-        <p>宿泊費・食事代の割り勘方法（現地精算 or 後日送金）をチェックイン前に決めておくと、当日の会計がスムーズです。</p>
-        <a class="walica-btn" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener">Walicaで精算を確認 ↗</a>
-      </div>
-
-      <div class="card">
-        <h3><span class="ico">📍</span>アクセス確認</h3>
-        <p>集合は熱海駅改札付近。新幹線利用の場合はこだま／ひかりの停車駅であることを事前に共有しておくと安心です。</p>
-      </div>
-    </div>
-  </div>
-
   <footer>Atami Trip · 2026.09.20 – 09.21</footer>
 </div>
+
+<!-- SIDE PANEL：画面右側の余白に配置。狭い画面では通常の縦積みで表示 -->
+<aside class="side-panel" id="sidePanel">
+
+  <div class="side-card">
+    <h3><span class="ico">⏳</span>カウントダウン</h3>
+    <div class="side-count" id="sideCountLabel">次の予定まで</div>
+    <div class="side-count-num mono" id="sideCountNum">--:--:--</div>
+    <div class="side-count-sub" id="sideCountSub">-</div>
+  </div>
+
+  <div class="side-card">
+    <h3><span class="ico">🎒</span>持ち物チェック</h3>
+    <div class="checkbox-item"><input type="checkbox" id="c1"><label for="c1">保険証・身分証</label></div>
+    <div class="checkbox-item"><input type="checkbox" id="c2"><label for="c2">現金・交通系IC</label></div>
+    <div class="checkbox-item"><input type="checkbox" id="c3"><label for="c3">モバイルバッテリー</label></div>
+    <div class="checkbox-item"><input type="checkbox" id="c4"><label for="c4">水着（貸切風呂等）</label></div>
+    <div class="checkbox-item"><input type="checkbox" id="c5"><label for="c5">折りたたみ傘・羽織り物</label></div>
+  </div>
+
+  <div class="side-card">
+    <h3><span class="ico">🌦️</span>天気予報</h3>
+    <p class="side-p">出発前に最新の天気をチェック。</p>
+    <a class="side-link" href="https://tenki.jp/forecast/5/25/5020/22205/" target="_blank" rel="noopener">熱海市の天気（tenki.jp）↗</a>
+  </div>
+
+  <div class="side-card">
+    <h3><span class="ico">🗺️</span>地図クイックリンク</h3>
+    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E6%B5%B7%E9%A7%85" target="_blank" rel="noopener">熱海駅 ↗</a>
+    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%88%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%91%E3%83%8E%E3%83%BC%E3%83%A9%E7%86%B1%E6%B5%B7%E6%A1%9C%E6%B2%A2" target="_blank" rel="noopener">宿泊先 ↗</a>
+    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E6%B5%B7%E3%83%97%E3%83%AA%E3%83%B3%E3%82%AB%E3%83%95%E3%82%A72nd" target="_blank" rel="noopener">プリンカフェ 2nd ↗</a>
+  </div>
+
+  <div class="side-card">
+    <h3><span class="ico">💴</span>精算</h3>
+    <p class="side-p">立て替え精算はWalicaで管理しています。</p>
+    <a class="walica-btn" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener">Walicaで確認 ↗</a>
+  </div>
+
+</aside>
 
 <a class="walica-fab" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener" aria-label="Walicaで精算を確認">
   <span class="walica-fab-ico">💴</span>
@@ -519,12 +560,41 @@
       status.className = 'now-status done';
       targetEvent = events[events.length - 1];
     }
+
+    // サイドパネル：カウントダウン更新
+    const cLabel = document.getElementById('sideCountLabel');
+    const cNum = document.getElementById('sideCountNum');
+    const cSub = document.getElementById('sideCountSub');
+    if (live){
+      const remain = live.end - now;
+      cLabel.textContent = '「' + live.title + '」終了まで';
+      cNum.textContent = fmtDuration(remain);
+      cSub.textContent = '進行中';
+    } else if (next){
+      const remain = next.start - now;
+      cLabel.textContent = '「' + next.title + '」まで';
+      cNum.textContent = fmtDuration(remain);
+      cSub.textContent = fmtDate(next.start) + ' ' + fmtTime(next.start) + '〜';
+    } else {
+      cLabel.textContent = 'すべて完了';
+      cNum.textContent = '🎉';
+      cSub.textContent = 'お疲れさまでした';
+    }
+  }
+
+  function fmtDuration(ms){
+    if (ms < 0) ms = 0;
+    const totalSec = Math.floor(ms / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
   }
 
   let targetEvent = null;
 
   update();
-  setInterval(update, 15000);
+  setInterval(update, 1000);
 
   // nowカードをクリック/タップで該当予定までスクロール
   document.getElementById('nowCard').addEventListener('click', () => {
@@ -540,6 +610,30 @@
   document.getElementById('adClose').addEventListener('click', () => {
     document.getElementById('adOverlay').classList.add('hidden');
   });
+
+  // 広告オプトアウト：今後表示しない設定（localStorageに保存）
+  (function(){
+    const overlay = document.getElementById('adOverlay');
+    const optOutBtn = document.getElementById('adOptOut');
+    const STORAGE_KEY = 'atami_hide_ad_forever';
+
+    function storageGet(){
+      try { return window.localStorage.getItem(STORAGE_KEY); }
+      catch(e){ return null; }
+    }
+    function storageSet(){
+      try { window.localStorage.setItem(STORAGE_KEY, '1'); }
+      catch(e){ /* このプレビュー環境ではlocalStorageが使えない場合があります */ }
+    }
+
+    if (storageGet() === '1'){
+      overlay.classList.add('hidden');
+    }
+    optOutBtn.addEventListener('click', () => {
+      storageSet();
+      overlay.classList.add('hidden');
+    });
+  })();
 </script>
 
 </body>
