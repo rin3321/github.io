@@ -275,19 +275,54 @@
   .side-link:last-child{ border-bottom:none; }
   .side-link:hover{ color:var(--coral); }
 
-  .side-count{ font-size:11px; color:var(--ink-soft); margin-bottom:4px; }
-  .side-count-num{
-    font-size:24px; font-weight:600; color:var(--gold); letter-spacing:.02em;
+  .side-count{ font-size:11px; color:var(--ink-soft); margin-bottom:8px; }
+  .side-count-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:6px;
+    margin-bottom:8px;
   }
-  .side-count-sub{ font-size:12px; color:var(--ink-soft); margin-top:4px; }
+  .side-count-seg{
+    display:flex; flex-direction:column; align-items:center;
+    background:var(--paper-soft); border-radius:8px; padding:7px 2px;
+  }
+  .side-count-val{
+    font-size:16px; font-weight:600; color:var(--gold); line-height:1.2;
+  }
+  .side-count-unit{ font-size:9px; color:var(--ink-soft); margin-top:2px; }
+  .side-count-sub{ font-size:12px; color:var(--ink-soft); }
 
   @media (min-width:1040px){
     .side-panel{
-      position:fixed; top:132px; right:22px;
-      width:230px; max-width:230px;
-      margin:0; padding:0;
-      max-height:calc(100vh - 160px); overflow-y:auto;
+      position:fixed;
+      right:22px;
+      width:230px;
+      max-width:230px;
+      margin:0;
+      padding:0;
+
+      z-index:999;
+      max-height:calc(100vh - 340px); overflow-y:auto;
     }
+  }
+  .setting-toast{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#fff;
+    color:#333;
+    padding:20px 28px;
+    border-radius:14px;
+    box-shadow:0 12px 40px rgba(0,0,0,.25);
+    z-index:200;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
+    font-size:15px;
+    font-weight:600;
+  }
+  .setting-toast.show{
+      opacity:1;
+      visibility:visible;
   }
 </style>
 </head>
@@ -457,17 +492,13 @@
   <div class="side-card">
     <h3><span class="ico">⏳</span>カウントダウン</h3>
     <div class="side-count" id="sideCountLabel">次の予定まで</div>
-    <div class="side-count-num mono" id="sideCountNum">--:--:--</div>
+    <div class="side-count-grid">
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdDays">0</span><span class="side-count-unit">日</span></div>
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdHours">00</span><span class="side-count-unit">時間</span></div>
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdMinutes">00</span><span class="side-count-unit">分</span></div>
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdSeconds">00</span><span class="side-count-unit">秒</span></div>
+    </div>
     <div class="side-count-sub" id="sideCountSub">-</div>
-  </div>
-
-  <div class="side-card">
-    <h3><span class="ico">🎒</span>持ち物チェック</h3>
-    <div class="checkbox-item"><input type="checkbox" id="c1"><label for="c1">保険証・身分証</label></div>
-    <div class="checkbox-item"><input type="checkbox" id="c2"><label for="c2">現金・交通系IC</label></div>
-    <div class="checkbox-item"><input type="checkbox" id="c3"><label for="c3">モバイルバッテリー</label></div>
-    <div class="checkbox-item"><input type="checkbox" id="c4"><label for="c4">水着（貸切風呂等）</label></div>
-    <div class="checkbox-item"><input type="checkbox" id="c5"><label for="c5">折りたたみ傘・羽織り物</label></div>
   </div>
 
   <div class="side-card">
@@ -483,18 +514,15 @@
     <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E6%B5%B7%E3%83%97%E3%83%AA%E3%83%B3%E3%82%AB%E3%83%95%E3%82%A72nd" target="_blank" rel="noopener">プリンカフェ 2nd ↗</a>
   </div>
 
-  <div class="side-card">
-    <h3><span class="ico">💴</span>精算</h3>
-    <p class="side-p">立て替え精算はWalicaで管理しています。</p>
-    <a class="walica-btn" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener">Walicaで確認 ↗</a>
-  </div>
-
 </aside>
 
 <a class="walica-fab" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener" aria-label="Walicaで精算を確認">
   <span class="walica-fab-ico">💴</span>
   <span class="walica-fab-text">精算</span>
 </a>
+<div class="setting-toast" id="settingToast">
+    広告がオフになりました
+</div>
 
 <script>
   const events = Array.from(document.querySelectorAll('.event')).map(el => ({
@@ -563,32 +591,33 @@
 
     // サイドパネル：カウントダウン更新
     const cLabel = document.getElementById('sideCountLabel');
-    const cNum = document.getElementById('sideCountNum');
     const cSub = document.getElementById('sideCountSub');
     if (live){
-      const remain = live.end - now;
       cLabel.textContent = '「' + live.title + '」終了まで';
-      cNum.textContent = fmtDuration(remain);
+      setCountdownParts(live.end - now);
       cSub.textContent = '進行中';
     } else if (next){
-      const remain = next.start - now;
       cLabel.textContent = '「' + next.title + '」まで';
-      cNum.textContent = fmtDuration(remain);
+      setCountdownParts(next.start - now);
       cSub.textContent = fmtDate(next.start) + ' ' + fmtTime(next.start) + '〜';
     } else {
       cLabel.textContent = 'すべて完了';
-      cNum.textContent = '🎉';
+      setCountdownParts(0);
       cSub.textContent = 'お疲れさまでした';
     }
   }
 
-  function fmtDuration(ms){
+  function setCountdownParts(ms){
     if (ms < 0) ms = 0;
     const totalSec = Math.floor(ms / 1000);
-    const h = Math.floor(totalSec / 3600);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
     const m = Math.floor((totalSec % 3600) / 60);
     const s = totalSec % 60;
-    return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    document.getElementById('cdDays').textContent = d;
+    document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cdMinutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('cdSeconds').textContent = String(s).padStart(2,'0');
   }
 
   let targetEvent = null;
@@ -629,12 +658,34 @@
     if (storageGet() === '1'){
       overlay.classList.add('hidden');
     }
+    const toast = document.getElementById('settingToast');
+
     optOutBtn.addEventListener('click', () => {
-      storageSet();
-      overlay.classList.add('hidden');
+        storageSet();
+        overlay.classList.add('hidden');
+
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2000);
     });
   })();
-</script>
 
+  // サイドパネル：ヒーローの実測高さに応じて重ならないよう位置を調整
+  (function(){
+    const panel = document.getElementById('sidePanel');
+    const hero = document.querySelector('.hero');
+
+    function positionPanel(){
+      const top = hero.getBoundingClientRect().height + 40;
+      panel.style.top = top + 'px';
+      panel.style.maxHeight = 'calc(100vh - ' + (top + 20) + 'px)';
+    }
+    positionPanel();
+    window.addEventListener('resize', positionPanel);
+    window.addEventListener('load', positionPanel);
+  })();
+</script>
 </body>
 </html>
