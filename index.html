@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -87,13 +88,32 @@
   .now-body{ flex:1; min-width:0; }
   .now-label{ font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:3px; font-weight:600;}
   .now-title{ font-family:'Shippori Mincho', serif; font-size:16.5px; font-weight:700; line-height:1.4; }
-  .now-place{ font-size:12.5px; color:rgba(237,232,220,0.68); margin-top:2px; }
+  .now-place{
+    font-size:12.5px; color:rgba(237,232,220,0.68); margin-top:2px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    overflow:hidden; text-overflow:ellipsis;
+  }
   .now-status{
     font-size:10.5px; padding:4px 10px; border-radius:99px; white-space:nowrap;
     background:rgba(176,128,102,0.2); color:#D9BBA9; font-weight:600; letter-spacing:.05em;
   }
   .now-status.done{ background:rgba(255,255,255,0.07); color:rgba(237,232,220,0.45); }
   .now-status.live{ background:rgba(156,135,89,0.22); color:var(--gold); }
+
+  @media (max-width:560px){
+    .now-wrap{ padding:10px 12px 0; }
+    .now-card{ padding:12px 14px; gap:10px; border-radius:14px; }
+    .now-clock{ font-size:16px; min-width:auto; }
+    .now-label{ font-size:9px; margin-bottom:2px; }
+    .now-title{ font-size:13.5px; line-height:1.3; }
+    .now-place{
+      font-size:11px; margin-top:1px;
+      display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical;
+      overflow:hidden; text-overflow:ellipsis;
+    }
+    .now-status{ font-size:9px; padding:3px 7px; }
+    .now-hint{ display:none; }
+  }
 
   /* ---------- DAY SECTIONS ---------- */
   .wrap{ max-width:720px; margin:0 auto; padding:34px 18px 0; }
@@ -254,11 +274,16 @@
   }
 
   /* ---------- SIDE PANEL ---------- */
+  /* モバイル/タブレット：now-card直下の横スクロールカード列 */
   .side-panel{
-    display:flex; flex-direction:column; gap:14px;
-    max-width:720px; margin:44px auto 0; padding:0 18px;
+    display:flex; flex-direction:row; gap:12px;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+    max-width:100%; margin:18px 0 0; padding:2px 18px 6px;
   }
+  .side-panel::-webkit-scrollbar{ height:0; }
   .side-card{
+    flex:0 0 82%; scroll-snap-align:start;
     background:#fff; border:1px solid var(--line); border-radius:14px;
     padding:15px 17px;
   }
@@ -290,40 +315,35 @@
   .side-count-unit{ font-size:9px; color:var(--ink-soft); margin-top:2px; }
   .side-count-sub{ font-size:12px; color:var(--ink-soft); }
 
+  @media (min-width:640px) and (max-width:1039px){
+    .side-card{ flex:0 0 260px; }
+  }
+
   @media (min-width:1040px){
     .side-panel{
-      position:fixed;
-      right:22px;
-      width:230px;
-      max-width:230px;
-      margin:0;
-      padding:0;
-
-      z-index:999;
-      max-height:calc(100vh - 340px); overflow-y:auto;
+      position:fixed; top:24px; right:22px;
+      flex-direction:column;
+      width:230px; max-width:230px;
+      overflow-x:visible; overflow-y:auto;
+      margin:0; padding:0;
+      max-height:calc(100vh - 48px);
+      z-index:80;
     }
+    .side-card{ flex:0 0 auto; }
   }
-  .setting-toast{
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:#fff;
-    color:#333;
-    padding:20px 28px;
-    border-radius:14px;
-    box-shadow:0 12px 40px rgba(0,0,0,.25);
-    z-index:200;
-    opacity:0;
-    visibility:hidden;
-    transition:.25s;
-    font-size:15px;
-    font-weight:600;
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:24px; z-index:200;
+    transform:translate(-50%, 12px);
+    background:var(--navy-deep); color:#EDE8DC;
+    font-size:12.5px; font-weight:600;
+    padding:10px 18px; border-radius:99px;
+    box-shadow:0 12px 26px -10px rgba(0,0,0,0.4);
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
   }
-  .setting-toast.show{
-      opacity:1;
-      visibility:visible;
-  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -336,8 +356,8 @@
   <div class="ad-box">
     <span class="ad-label">AD</span>
     <button class="ad-close" id="adClose" aria-label="閉じる">×</button>
-    <a class="ad-link" id="adLink" href="https://example.com" target="_blank" rel="noopener">
-      <img id="adImage" src="https://picsum.photos/seed/atami-ad/600/750" alt="広告">
+    <a class="ad-link" id="adLink" href="https://a-silica.com/top.php" target="_blank" rel="noopener">
+      <img id="adImage" src="https://d1ywb8dvwodsnl.cloudfront.net/files.fuzoku.jp/img/fukurotoji/744/bnr_450_200_1932665.jpg" alt="広告">
     </a>
   </div>
 </div>
@@ -366,6 +386,36 @@
     <div class="now-hint">↓ タップで移動</div>
   </div>
 </div>
+
+<!-- SIDE PANEL：モバイルはnow-card直下を横スクロール、広い画面は右余白に固定 -->
+<aside class="side-panel" id="sidePanel">
+
+  <div class="side-card">
+    <h3><span class="ico">⏳</span>カウントダウン</h3>
+    <div class="side-count" id="sideCountLabel">次の予定まで</div>
+    <div class="side-count-grid">
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdDays">0</span><span class="side-count-unit">日</span></div>
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdHours">00</span><span class="side-count-unit">時間</span></div>
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdMinutes">00</span><span class="side-count-unit">分</span></div>
+      <div class="side-count-seg"><span class="side-count-val mono" id="cdSeconds">00</span><span class="side-count-unit">秒</span></div>
+    </div>
+    <div class="side-count-sub" id="sideCountSub">-</div>
+  </div>
+
+  <div class="side-card">
+    <h3><span class="ico">🌦️</span>天気予報</h3>
+    <p class="side-p">出発前に最新の天気をチェック。</p>
+    <a class="side-link" href="https://tenki.jp/forecast/5/25/5020/22205/" target="_blank" rel="noopener">熱海市の天気（tenki.jp）↗</a>
+  </div>
+
+  <div class="side-card">
+    <h3><span class="ico">🗺️</span>地図クイックリンク</h3>
+    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E6%B5%B7%E9%A7%85" target="_blank" rel="noopener">熱海駅 ↗</a>
+    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%88%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%91%E3%83%8E%E3%83%BC%E3%83%A9%E7%86%B1%E6%B5%B7%E6%A1%9C%E6%B2%A2" target="_blank" rel="noopener">宿泊先 ↗</a>
+    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E6%B5%B7%E3%83%97%E3%83%AA%E3%83%B3%E3%82%AB%E3%83%95%E3%82%A72nd" target="_blank" rel="noopener">プリンカフェ 2nd ↗</a>
+  </div>
+
+</aside>
 
 <div class="wrap">
 
@@ -486,43 +536,12 @@
   <footer>Atami Trip · 2026.09.20 – 09.21</footer>
 </div>
 
-<!-- SIDE PANEL：画面右側の余白に配置。狭い画面では通常の縦積みで表示 -->
-<aside class="side-panel" id="sidePanel">
-
-  <div class="side-card">
-    <h3><span class="ico">⏳</span>カウントダウン</h3>
-    <div class="side-count" id="sideCountLabel">次の予定まで</div>
-    <div class="side-count-grid">
-      <div class="side-count-seg"><span class="side-count-val mono" id="cdDays">0</span><span class="side-count-unit">日</span></div>
-      <div class="side-count-seg"><span class="side-count-val mono" id="cdHours">00</span><span class="side-count-unit">時間</span></div>
-      <div class="side-count-seg"><span class="side-count-val mono" id="cdMinutes">00</span><span class="side-count-unit">分</span></div>
-      <div class="side-count-seg"><span class="side-count-val mono" id="cdSeconds">00</span><span class="side-count-unit">秒</span></div>
-    </div>
-    <div class="side-count-sub" id="sideCountSub">-</div>
-  </div>
-
-  <div class="side-card">
-    <h3><span class="ico">🌦️</span>天気予報</h3>
-    <p class="side-p">出発前に最新の天気をチェック。</p>
-    <a class="side-link" href="https://tenki.jp/forecast/5/25/5020/22205/" target="_blank" rel="noopener">熱海市の天気（tenki.jp）↗</a>
-  </div>
-
-  <div class="side-card">
-    <h3><span class="ico">🗺️</span>地図クイックリンク</h3>
-    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E6%B5%B7%E9%A7%85" target="_blank" rel="noopener">熱海駅 ↗</a>
-    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%88%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%91%E3%83%8E%E3%83%BC%E3%83%A9%E7%86%B1%E6%B5%B7%E6%A1%9C%E6%B2%A2" target="_blank" rel="noopener">宿泊先 ↗</a>
-    <a class="side-link" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E6%B5%B7%E3%83%97%E3%83%AA%E3%83%B3%E3%82%AB%E3%83%95%E3%82%A72nd" target="_blank" rel="noopener">プリンカフェ 2nd ↗</a>
-  </div>
-
-</aside>
-
 <a class="walica-fab" href="https://walica.jp/group/01M07N1AY1KATFY5FEVGH6KAE1" target="_blank" rel="noopener" aria-label="Walicaで精算を確認">
   <span class="walica-fab-ico">💴</span>
   <span class="walica-fab-text">精算</span>
 </a>
-<div class="setting-toast" id="settingToast">
-    広告がオフになりました
-</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
   const events = Array.from(document.querySelectorAll('.event')).map(el => ({
@@ -658,34 +677,24 @@
     if (storageGet() === '1'){
       overlay.classList.add('hidden');
     }
-    const toast = document.getElementById('settingToast');
-
     optOutBtn.addEventListener('click', () => {
-        storageSet();
-        overlay.classList.add('hidden');
-
-        toast.classList.add('show');
-
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2000);
+      storageSet();
+      overlay.classList.add('hidden');
+      showToast('広告をオフにしました');
     });
   })();
 
-  // サイドパネル：ヒーローの実測高さに応じて重ならないよう位置を調整
-  (function(){
-    const panel = document.getElementById('sidePanel');
-    const hero = document.querySelector('.hero');
-
-    function positionPanel(){
-      const top = hero.getBoundingClientRect().height + 40;
-      panel.style.top = top + 'px';
-      panel.style.maxHeight = 'calc(100vh - ' + (top + 20) + 'px)';
-    }
-    positionPanel();
-    window.addEventListener('resize', positionPanel);
-    window.addEventListener('load', positionPanel);
-  })();
+  // トースト通知
+  function showToast(message){
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2400);
+  }
 </script>
+
 </body>
 </html>
