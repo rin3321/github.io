@@ -1,5 +1,10 @@
 'use strict';
 const Gacha = (() => {
+  const models = [
+    {name:'ソフト天井なしモデル', soft:false, pickup:0.5},
+    {name:'コミュニティ統計モデル', soft:true, pickup:0.5},
+    {name:'激アツモデル', soft:true, pickup:0.5625}
+  ];
   const rate = (draw, soft) => draw >= 90 ? 1 :
     (6 + (soft ? Math.max(0, draw - 73) * 60 : 0)) / 1000;
   const pulls = (jade, tickets) => Math.floor(jade / 160) + tickets;
@@ -7,7 +12,7 @@ const Gacha = (() => {
 
   // Each block stores 90 normal states followed by 90 guaranteed states.
   // The last block absorbs all counts >= cap when only a threshold is needed.
-  function advance(src, dst, rates, cap, top) {
+  function advance(src, dst, rates, cap, top, pickup=0.5) {
     let highest = 0;
     dst.fill(0, 0, (Math.min(cap, top + 1) + 1) * 180);
     for (let k = 0; k <= top; k++) {
@@ -20,15 +25,15 @@ const Gacha = (() => {
           dst[base+c+1] += a * (1-p);
           dst[base+91+c] += b * (1-p);
         }
-        dst[base+90] += a * p / 2;
-        dst[next] += (a / 2 + b) * p;
+        dst[base+90] += a * p * (1-pickup);
+        dst[next] += (a * pickup + b) * p;
         if (dst[next]) highest = next/180;
       }
     }
     return highest;
   }
 
-  function calculate({n, pity=0, guaranteed=false, goal=1, percent=90, quick=false}, soft) {
+  function calculate({n, pity=0, guaranteed=false, goal=1, percent=90, quick=false}, soft, pickup=0.5) {
     const rates = Array.from({length:90}, (_,c)=>rate(c+1, soft));
     function initial(cap) {
       const dp = new Float64Array((cap+1)*180);
@@ -40,7 +45,7 @@ const Gacha = (() => {
     let noStar = 1, top = 0;
     for (let i=0; i<(quick ? Math.min(n,180) : n); i++) {
       if (i+pity < 90) noStar *= 1-rates[i+pity];
-      top = Math.max(top, advance(dp, buffer, rates, cap, top));
+      top = Math.max(top, advance(dp, buffer, rates, cap, top, pickup));
       [dp,buffer] = [buffer,dp];
     }
     const exact = Array(cap+1).fill(0);
@@ -60,15 +65,15 @@ const Gacha = (() => {
     const base = (goal-1)*180;
     for (let i=1; i<bound; i++) {
       for (let c=0; c<90; c++)
-        reached += (dp[base+c]/2 + dp[base+90+c])*rates[c];
+        reached += (dp[base+c]*pickup + dp[base+90+c])*rates[c];
       curve[i] = Math.min(1,reached);
-      advance(dp,buffer,rates,goal,Math.min(i-1,goal-1));
+      advance(dp,buffer,rates,goal,Math.min(i-1,goal-1),pickup);
       [dp,buffer] = [buffer,dp];
     }
     const required = percent===100 ? bound : curve.findIndex(v=>v>=percent/100);
     return {star:1-noStar, one:chance(1), target:chance(goal), exact, tail, curve,
       mean:exact.reduce((sum,p,k)=>sum+k*p,0), required};
   }
-  return {rate,pulls,limit,calculate,advance};
+  return {models,rate,pulls,limit,calculate,advance};
 })();
 if (typeof module !== 'undefined') module.exports = Gacha;
