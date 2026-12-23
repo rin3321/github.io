@@ -66,3 +66,17 @@ strong{font-size:clamp(20px,6vw,29px)}
 table{font-size:11px}
 .scroll table{min-width:298px}
 }
+.chartLink{width:100%;margin-top:18px}
+#graph:not([hidden]){display:block}
+#graph svg{display:block;width:100%;max-width:800px;margin:auto;fill:#dce5ff;font-size:19px}
+#graph label{max-width:800px;margin:12px auto}
+#graph input{display:block;accent-color:var(--gold);margin:12px 0;cursor:pointer}
+#graph span{display:inline-block}
+nav button:disabled{opacity:.5;cursor:wait}
+@media(max-width:600px){
+nav button{font-size:12px}
+nav button:first-child,nav button:nth-child(2){flex:1.4}
+#graph svg{font-size:22px}
+#graph h2{font-size:16px}
+#graph .detail{font-size:11px}
+}

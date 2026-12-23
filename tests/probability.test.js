@@ -40,3 +40,14 @@ for(const soft of [false,true]) {
     assert.equal(calc(0,{percent:100}).required,180);
   });
 }
+test('グラフと分布の一致・天井での保証',()=>{
+  for(const soft of [false,true]) {
+    for(const n of [0,1,85,180,181,200]) {
+      const r=calculate({n,pity:89,guaranteed:true,goal:2,percent:100},soft);
+      assert.ok(Math.abs(r.curve[n]-r.target)<1e-12);
+      assert.equal(r.required,181);
+      assert.equal(r.curve[181],1);
+      assert.ok(r.curve.every((p,t)=>!t||p>=r.curve[t-1]));
+    }
+  }
+});
