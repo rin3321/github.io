@@ -50,6 +50,7 @@ function render(box,x,results) {
     box.querySelector('.go').onclick=()=>{$('#n').value=n; update(false); show(1)};
   } else {
     box.innerHTML+='<h3>'+n+'連の獲得見込み</h3><table>'+head('項目')+
+      row('★5 1体以上',r=>pct(r.star,n>0,n+pity>=90))+
       row('目標 '+goal+'体以上',r=>chance(r,goal))+
       row('PU 期待値',r=>r.mean.toFixed(3)+'体')+'</table>'+
       '<h3>PU '+goal+'体以上を'+percent+'%以上で獲得する最小回数</h3><div class="cards">'+
