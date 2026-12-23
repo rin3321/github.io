@@ -50,14 +50,16 @@ function render(box,x,results) {
     box.querySelector('.go').onclick=()=>{$('#n').value=n; update(false); show(1)};
   } else {
     box.innerHTML+='<h3>'+n+'連の獲得見込み</h3><table>'+head('項目')+
-      row('★5 1体以上',r=>pct(r.star,n>0,n+pity>=90))+
-      row('PU 1体以上',r=>chance(r,1))+row('目標 '+goal+'体以上',r=>chance(r,goal))+
+      row('目標 '+goal+'体以上',r=>chance(r,goal))+
       row('PU 期待値',r=>r.mean.toFixed(3)+'体')+'</table>'+
       '<h3>PU '+goal+'体以上を'+percent+'%以上で獲得する最小回数</h3><div class="cards">'+
       results.map((r,i)=>'<div class="m'+i+'">'+models[i]+'<strong>'+r.required+'連</strong></div>').join('')+
-      '</div><h3>ピックアップ（PU）の獲得数別確率</h3><div class="scroll"><table><thead><tr><th rowspan="2">体数</th>'+
+      '</div><button class="go chartLink">確率グラフを見る　→</button><h3>ピックアップ（PU）の獲得数別確率</h3><div class="scroll"><table><thead><tr><th rowspan="2">体数</th>'+
       models.map((m,i)=>'<th colspan="2" class="m'+i+'">'+m+'</th>').join('')+
       '</tr><tr><th>ちょうど</th><th>以上</th><th>ちょうど</th><th>以上</th></tr></thead><tbody></tbody></table></div>';
+    box.querySelector('.chartLink').onclick=()=>show(2);
+    drawGraph(x,results);
+    tabs[2].disabled=false;
     let k=0;
     const more=document.createElement('button');
     more.textContent='さらに表示';
@@ -81,8 +83,7 @@ function render(box,x,results) {
       '★5排出確率 p\n公式モデル　1〜89連目は0.6%。\n非公式モデル（推定）　1〜73連目は0.6%、74連目から毎回6ポイント上昇。どちらも90連目は100%。',
       '動的計画法（DP）\n天井・確定状態・PU獲得数の初期状態に確率1を置き、1連ごとに遷移先へ確率を加算します。★5以外（1−p）は天井だけを1増やします。★5で天井は0に戻り、未確定ならPUと恒常に半分ずつ分岐。恒常なら次の★5はPU確定。PUなら獲得数を1増やして未確定に戻します。',
       '同じ獲得数の状態を合計してちょうどの確率を求め、指定数から上を合計するとその数以上の確率になります。',
-      quick?'PU 1体以上\n'+results.map((r,i)=>models[i]+'　'+chance(r,1)).join('\n'):
-      '期待値は各獲得数とその確率の積の総和です。目標に初めて到達する確率を各回で累積し、指定確率に達した最初の回を採用します。100%の場合は180 × 目標数 − 天井カウント −（確定なら90）で求めます。'
+      ...results.map((r,i)=>formulas(x,r,i))
     ].join('\n\n');
     dialog.showModal();
     dialog.scrollTop=0;
@@ -90,7 +91,7 @@ function render(box,x,results) {
 }
 function update(quick) {
   const box=pages[quick?0:1].querySelector('article');
-  if(!quick) worker?.terminate();
+  if(!quick) { worker?.terminate(); tabs[2].disabled=true; }
   try {
     if(quick) {
       const jade=read('jade',0,320000), tickets=read('tickets',0,2000);
@@ -115,6 +116,79 @@ function update(quick) {
     box.append(error);
   }
 }
-pages.forEach((p,i)=>p.oninput=()=>update(i===0));
+pages.slice(0,2).forEach((p,i)=>p.oninput=()=>update(i===0));
 update(true);
 update(false);
+
+function formulas(x,r,i) {
+  const {n,pity,guaranteed,quick,goal=1,percent}=x;
+  const p=Gacha.rate(pity+1,i===1);
+  const fmt=v=>Number(v.toPrecision(9));
+  const bound=Gacha.limit(goal,pity,guaranteed);
+  const lines=[
+    '【'+models[i]+'】 X はPU獲得数（式中の数値は表示用に丸めています）',
+    `初期状態 DP[${pity}, ${+guaranteed}, 0] = 1（天井、確定フラグ、体数）`,
+    `次の1連の★5確率 p(${pity+1}) = ${p}`,
+    `★5以外 = 1 − ${p} = ${fmt(1-p)}`,
+    `PU = ${p} × ${guaranteed?1:0.5} = ${fmt(p*(guaranteed?1:0.5))}`,
+    `恒常 = ${p} × ${guaranteed?0:0.5} = ${fmt(guaranteed?0:p/2)}`,
+    `\n${n}連後の獲得確率`
+  ];
+  if(quick) {
+    lines.push(`P(X ≥ 1) = 1 − P(X = 0) ≈ 1 − ${fmt(r.miss)} ≈ ${pct(r.one,n>0,n>=bound)}`);
+  } else {
+    const k=r.required;
+    const at=t=>pct(r.curve[t],t>=goal,t>=bound);
+    lines.push(
+      `P(X = ${goal}) = Σ 天井・確定状態別のDP値 ≈ ${pct(r.exact[goal]||0,n>=goal&&n<bound+180,n===goal&&n>=bound)}`,
+      `P(X ≥ ${goal}) = Σ P(X = j)（${goal} ≤ j ≤ ${n}）≈ ${pct(r.target,n>=goal,n>=bound)}`,
+      `E[X] = Σ j × P(X = j)（0 ≤ j ≤ ${n}）`,
+      '≈ '+r.exact.slice(0,4).map((v,j)=>j+' × '+fmt(v)).join(' + ')+(n>3?' + …':'')+' ≈ '+fmt(r.mean)+'体',
+      `\n確実に獲得できる回数 = 180 × ${goal} − ${pity} − ${guaranteed?90:0} = ${bound}連`,
+      `目標確率 ${percent}% 以上となる最小回数 = ${k}連`,
+      `${k-1}連では ${at(k-1)}、${k}連では ${at(k)}（判定は丸め前の値を使用し、100%は天井規則で判定）`
+    );
+  }
+  return lines.join('\n');
+}
+
+function drawGraph({goal,pity,guaranteed,n,percent},results) {
+  const box=$('#graph article');
+  const bound=Gacha.limit(goal,pity,guaranteed);
+  const max=Math.max(n,bound);
+  const X=t=>68+680*t/max, Y=p=>320-291*p;
+  const ticks=Array.from({length:5},(_,i)=>i/4);
+  const colors=['#88dafa','#ccaaff'];
+  box.innerHTML=`
+    <button class="detail">← 分析条件に戻る</button>
+    <h2>目標達成確率</h2>
+    <h3>PU ${goal}体以上 ・ 天井 ${pity} ・ ${guaranteed?'確定':'未確定'}</h3>
+    <p>目標 ${percent}% に必要な回数　${results.map((r,i)=>
+      `<span class="m${i}">${i?'┄':'━'} ${models[i]} ${r.required}連</span>`).join('　')}</p>
+    <svg viewBox="0 0 800 375" role="img" aria-label="横軸はガチャ回数、縦軸は目標達成確率。金色の横線は目標確率">
+      ${ticks.map(v=>`<path d="M68 ${Y(v)}H748" stroke="#45516c"/>
+        <text x="60" y="${Y(v)+6}" text-anchor="end">${v*100}%</text>`).join('')}
+      ${[...new Set(ticks.map(v=>Math.round(max*v)))].map(t=>
+        `<text x="${X(t)}" y="355" text-anchor="middle">${t}連</text>`).join('')}
+      <path d="M68 ${Y(percent/100)}H748" stroke="#ffda99" stroke-width="2" stroke-dasharray="7 5"/>
+      ${results.map((r,i)=>`<polyline fill="none" stroke="${colors[i]}" stroke-width="4"
+        stroke-dasharray="${i?'9 5':'none'}" points="${Array.from(r.curve,(p,t)=>X(t)+','+Y(p)).join(' ')}"/>`).join('')}
+      <g id="marker"></g>
+    </svg>
+    <label>確認する回数　<output></output><input type="range" min="0" max="${max}" value="${n}"></label>
+    <div class="cards"></div>
+    <button class="reset">入力した ${n}連に戻す</button>`;
+  const slider=box.querySelector('input');
+  function inspect() {
+    const t=+slider.value;
+    box.querySelector('output').textContent=t+'連';
+    $('#marker').innerHTML=`<path d="M${X(t)} 29V320" stroke="white" stroke-width="2"/>`+
+      results.map((r,i)=>`<circle cx="${X(t)}" cy="${Y(r.curve[t])}" r="${i?5:9}" fill="${colors[i]}"/>`).join('');
+    box.querySelector('.cards').innerHTML=results.map((r,i)=>
+      `<div class="m${i}">${models[i]}<strong>${pct(r.curve[t],t>=goal,t>=bound)}</strong></div>`).join('');
+  }
+  slider.oninput=inspect;
+  box.querySelector('.reset').onclick=()=>{slider.value=n;inspect()};
+  box.querySelector('.detail').onclick=()=>show(1);
+  inspect();
+}

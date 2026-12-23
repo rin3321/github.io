@@ -22,7 +22,7 @@
 <h1>スターレイル <span>ガチャ計算ツール</span></h1>
 </header>
 <main>
-<nav><button aria-pressed="true">▦　ガチャ回数計算</button><button aria-pressed="false">▥　ガチャ確率分析</button></nav>
+<nav><button aria-pressed="true">▦　ガチャ回数計算</button><button aria-pressed="false">▥　ガチャ確率分析</button><button disabled aria-pressed="false">確率グラフ</button></nav>
 <section>
 <aside><h2>所持アイテム</h2>
 <label><svg viewBox="0 0 40 40"><path fill="#92dcfd" d="M20 1 27 13 39 20 27 27 20 39 13 27 1 20 13 13Z"/><path fill="#b197ff" d="M20 1V20L1 20 13 13M20 39V20H39L27 27"/><path fill="white" d="M20 8 24 16 32 20 24 24 20 32 16 24 8 20 16 16Z"/></svg>所持星玉数<div><input id="jade" value="12800" inputmode="numeric">個</div></label>
@@ -40,6 +40,7 @@
 <label>目標達成確率<div><input id="percent" value="90" inputmode="decimal">%</div></label>
 </aside><article></article>
 </section>
+<section hidden id="graph"><article></article></section>
 <footer>公式モデルは本ツールで設定した計算上のモデルです。非公式モデルはソフト天井を考慮した推定で、いずれも実際の排出確率を保証しません。</footer>
 </main>
 <dialog><div><button id="close">閉じる　×</button><h2>計算詳細</h2><p></p></div></dialog>

@@ -48,24 +48,25 @@ const Gacha = (() => {
     const tail = Array(cap+2).fill(0);
     for (let k=cap; k>=0; k--) tail[k] = tail[k+1]+exact[k];
     const chance = k => n >= limit(k,pity,guaranteed) ? 1 : (tail[k] || 0);
-    if (quick) return {one:chance(1)};
+    if (quick) return {one:chance(1),miss:exact[0]};
 
     // A capped DP gives every successive CDF value in one forward pass.
-    let required = limit(goal,pity,guaranteed);
-    if (percent < 100) {
-      dp = initial(goal);
-      buffer = new Float64Array(dp.length);
-      let reached = 0;
-      for (let i=1; i<required; i++) {
-        const base = (goal-1)*180;
-        for (let c=0; c<90; c++)
-          reached += (dp[base+c]/2 + dp[base+90+c])*rates[c];
-        if (reached >= percent/100) { required=i; break; }
-        advance(dp,buffer,rates,goal,Math.min(i-1,goal-1));
-        [dp,buffer] = [buffer,dp];
-      }
+    const bound = limit(goal,pity,guaranteed);
+    const curve = new Float64Array(Math.max(n,bound)+1);
+    curve.fill(1,bound);
+    dp = initial(goal);
+    buffer = new Float64Array(dp.length);
+    let reached = 0;
+    const base = (goal-1)*180;
+    for (let i=1; i<bound; i++) {
+      for (let c=0; c<90; c++)
+        reached += (dp[base+c]/2 + dp[base+90+c])*rates[c];
+      curve[i] = Math.min(1,reached);
+      advance(dp,buffer,rates,goal,Math.min(i-1,goal-1));
+      [dp,buffer] = [buffer,dp];
     }
-    return {star:1-noStar, one:chance(1), target:chance(goal), exact, tail,
+    const required = percent===100 ? bound : curve.findIndex(v=>v>=percent/100);
+    return {star:1-noStar, one:chance(1), target:chance(goal), exact, tail, curve,
       mean:exact.reduce((sum,p,k)=>sum+k*p,0), required};
   }
   return {rate,pulls,limit,calculate,advance};
