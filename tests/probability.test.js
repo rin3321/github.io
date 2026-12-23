@@ -51,7 +51,7 @@ test('グラフと分布の一致・天井での保証',()=>{
     }
   }
 });
-test('激アツモデルの分岐・確定・必要回数と分布',()=>{
+test('公式導出モデルの分岐・確定・必要回数と分布',()=>{
   const {soft,pickup}=require('../js/probability').models[2];
   const calc=(n,opts={})=>calculate({n,pity:89,percent:55,...opts},soft,pickup);
   const r=calc(1);
