@@ -1,0 +1,42 @@
+const assert = require('node:assert/strict');
+const {test} = require('node:test');
+const {rate,pulls,calculate,advance} = require('../js/probability');
+test('回数とソフト天井',()=>{
+  assert.equal(pulls(12800,5),85);
+  assert.equal(pulls(159,0),0);
+  assert.deepEqual([73,74,75,80,85,89,90].map(i=>rate(i,true)),[.006,.066,.126,.426,.726,.966,1]);
+});
+test('天井リセット・すり抜け後の確定と解除',()=>{
+  const a=new Float64Array(540),b=a.slice(),rates=Array(90).fill(.006);
+  rates[89]=1;
+  a[89]=1;
+  advance(a,b,rates,2,0);
+  assert.equal(b[90],.5);
+  assert.equal(b[180],.5);
+  a.fill(0);
+  a[179]=1;
+  advance(a,b,rates,2,0);
+  assert.equal(b[180],1);
+  assert.equal(b.reduce((x,y)=>x+y),1);
+});
+for(const soft of [false,true]) {
+  const calc=(n,opts={})=>calculate({n,...opts},soft);
+  test('境界と85連 soft='+soft,()=>{
+    assert.equal(calc(0).one,0);
+    assert.equal(calc(0).star,0);
+    assert.equal(calc(1,{pity:89}).star,1);
+    assert.equal(calc(1,{pity:89,guaranteed:true}).one,1);
+    assert.equal(calc(180).one,1);
+    assert.equal(calc(85,{quick:true}).one.toFixed(4),soft?'0.5721':'0.2466');
+    assert.equal(calc(85).one.toFixed(4),soft?'0.5721':'0.2466');
+  });
+  test('分布と最小回数 soft='+soft,()=>{
+    const x={pity:35,guaranteed:true,goal:2};
+    const {required,tail}=calc(250,x);
+    assert.ok(Math.abs(tail[0]-1)<1e-12);
+    assert.ok(calc(required-1,x).target<.9);
+    assert.ok(calc(required,x).target>=.9);
+    assert.equal(calc(0,{...x,percent:100}).required,235);
+    assert.equal(calc(0,{percent:100}).required,180);
+  });
+}
