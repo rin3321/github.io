@@ -2,8 +2,8 @@
 const Gacha = (() => {
   const models = [
     {name:'ソフト天井なしモデル', soft:false, pickup:0.5},
-    {name:'コミュニティ統計モデル', soft:true, pickup:0.5},
-    {name:'激アツモデル', soft:true, pickup:0.5625}
+    {name:'統計推定モデル', soft:true, pickup:0.5},
+    {name:'公式導出モデル', soft:true, pickup:0.5625}
   ];
   const rate = (draw, soft) => draw >= 90 ? 1 :
     (6 + (soft ? Math.max(0, draw - 73) * 60 : 0)) / 1000;
