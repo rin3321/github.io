@@ -1,2 +1,2 @@
 importScripts('probability.js');
-onmessage = ({data}) => postMessage([false,true].map(s => Gacha.calculate(data,s)));
+onmessage = ({data}) => postMessage(Gacha.models.map(m => Gacha.calculate(data,m.soft,m.pickup)));

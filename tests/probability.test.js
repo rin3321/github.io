@@ -51,3 +51,18 @@ test('グラフと分布の一致・天井での保証',()=>{
     }
   }
 });
+test('激アツモデルの分岐・確定・必要回数と分布',()=>{
+  const {soft,pickup}=require('../js/probability').models[2];
+  const calc=(n,opts={})=>calculate({n,pity:89,percent:55,...opts},soft,pickup);
+  const r=calc(1);
+  assert.equal(r.one,.5625);
+  assert.equal(r.exact[0],.4375);
+  assert.equal(r.required,1);
+  assert.equal(r.curve[1],r.mean);
+  assert.equal(calc(1,{guaranteed:true}).one,1);
+  assert.equal(calc(1,{pity:73}).star,calculate({n:1,pity:73},true).star);
+  const x=calc(160,{goal:2});
+  assert.ok(Math.abs(x.tail[0]-1)<1e-12);
+  assert.ok(Math.abs(x.target-x.curve[160])<1e-12);
+  assert.ok(x.curve[x.required-1]<.55 && x.curve[x.required]>=.55);
+});

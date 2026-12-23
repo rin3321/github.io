@@ -80,3 +80,15 @@ nav button:first-child,nav button:nth-child(2){flex:1.4}
 #graph h2{font-size:16px}
 #graph .detail{font-size:11px}
 }
+.m2{color:#ff997d;--tint:#ff805617}
+.cards div,th{ text-wrap:balance }
+.scroll table{min-width:520px;font-size:12px}
+.cards div:nth-child(3) strong,.cards:has(.m2) strong{font-size:clamp(20px,2.4vw,30px)}
+@media(max-width:600px){
+  .cards{gap:6px}
+  .cards div{font-size:12px}
+  .cards:has(.m2){display:grid;grid-template-columns:100%}
+  .cards:has(.m2) div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px}
+  th{word-break:normal}
+  .scroll th:first-child[rowspan],.scroll tbody th{position:sticky;left:0;background:#1e2944}
+}
